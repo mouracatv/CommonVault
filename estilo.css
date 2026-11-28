@@ -2,17 +2,17 @@
 /* CORPO DO SITE */
 
 body {
-            background-color: #1e1e1e;
-            min-height: 100vh;
-            margin: 0;
-            padding: 36px 16px 24px;
-            box-sizing: border-box;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            font-family: "Space Grotesk", sans-serif;
-        }
+    background-color: #1e1e1e;
+    min-height: 100vh;
+    margin: 0;
+    padding: 36px 16px 24px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: "Space Grotesk", sans-serif;
+}
 
 /* --------------------------------------------------------------- */
 /* TÍTULO */
@@ -43,14 +43,14 @@ form {
     flex-direction: column;
 }
 
-form input[type="email"], 
-form input[type="password"],
+form input[type="email"],
 form input[type="tel"],
 form input[type="text"],
+form input[type="password"],
 form input[type="submit"]{
     width: 100%;
     padding: 15px;
-    padding-right: 85px;
+    padding-right: 20px;
     background-color: #222222;
     border: 2px solid transparent;
     border-radius: 8px;
@@ -58,6 +58,11 @@ form input[type="submit"]{
     font-size: 19px;
     box-sizing: border-box;
     font-family: "Space Grotesk", sans-serif;
+}
+
+form input[type="text"],
+form input[type="password"]{
+    padding-right: 85px;
 }
 
 form label[for="login"],
@@ -73,6 +78,10 @@ form label[for="confirma"],
 form label[for="telefone"],
 form label[for="login"] {
     margin-top: 18px;
+}
+
+form label[for="confirma"]{
+    cursor: pointer;
 }
 
 form > label:first-of-type {
@@ -94,7 +103,7 @@ form button[type="submit"], form input[type="submit"] {
 /* --------------------------------------------------------------- */
 /* PSEUDOCLASSES */
 
-.cadastro {
+.botaoCima {
     background-color: #d1d5db;
     border-radius: 12px;
     padding: 12px 24px;
@@ -105,7 +114,7 @@ form button[type="submit"], form input[type="submit"] {
     color: #000000;
 }
 
-.cadastro:hover {
+.botaoCima:hover {
     background-color: #222222;
     color: #d1d5db; 
     transition: 0.3s;
@@ -124,9 +133,25 @@ form button[type="submit"], form input[type="submit"] {
 
 .captcha {
     font-size: 20px;
+    cursor: pointer;
+}
+
+.capchaCadastro {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 18px;
+    cursor: pointer;
+    font-size: 20px;
+    text-decoration: underline;
 }
 
 .captcha:hover {
+    color: #d1d5db;
+    transition: 0.3s;
+}
+
+.capchaCadastro:hover {
     color: #d1d5db;
     transition: 0.3s;
 }
@@ -166,6 +191,52 @@ form button[type="submit"], form input[type="submit"] {
     transition: 0.3s;
 }
 
+#fotoPerfil {
+    display: none;
+}
+
+.label-foto {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 18px;
+    cursor: pointer;
+    font-size: 18px;
+    text-decoration: underline;
+}
+
+.label-foto:hover {
+    color: #d1d5db;
+    transition: 0.3s;
+}
+
+#previewFoto {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    object-fit: cover;
+    background-color: #d1d5db;
+}
+
+.linhaForm {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+}
+
+.grupo {
+    flex: 1;
+}
+
+form.formCadastro {
+    max-width: 650px;
+}
+
+form input[type="text"].campoNome {
+    padding-right: 20px;
+}
+
 /* --------------------------------------------------------------- */
 /* MEDIA QUERY */
 
@@ -182,3 +253,17 @@ form button[type="submit"], form input[type="submit"] {
         padding: 35px 24px;
     }
 }    
+
+@media (max-width: 650px) {
+    body {
+        padding-top: 72px;
+    }
+
+    h1 {
+        font-size: 44px;
+    }
+
+    form {
+        padding: 35px 24px;
+    }
+}

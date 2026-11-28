@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CommonVault - Cadastro</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../estilo.css" />
+</head>
+
+<body>
+
+    <a href="../index.html" class="botaoCima">Já tenho conta</a>
+
+    <h1>CommonVault</h1>
+
+    <form id="formCadastro" class="formCadastro">
+
+        <div class="linhaForm">
+            <div class="grupo">
+                <label for="nome">Nome:</label>
+                <input type="text" id="nome" class="campoNome" placeholder="Digite seu nome..." required>
+            </div>
+
+            <div class="grupo">
+                <label for="telefone">Telefone:</label>
+                <input type="tel" id="telefone" placeholder="Digite seu telefone..." required>
+            </div>
+        </div>
+
+        <br>
+
+        <div class="linhaForm">
+            <div class="grupo">
+                <label for="login">Login:</label>
+                <input type="email" id="login" placeholder="Digite seu email..." required>
+            </div>
+            
+            <div class="grupo">
+                <label for="senha">Senha:</label>
+                <div class="campo-senha">
+                    <input type="password" id="senha" placeholder="Crie sua senha..." required>
+                    <button type="button" id="botaoSenha">Ver</button>
+                </div>
+            </div>
+            
+        </div>
+
+        <div class="linhaForm">
+            <div class="grupo">
+                <div class="campo-foto">
+                    <input type="file" id="fotoPerfil" name="fotoPerfil" accept="image/*">
+
+                    <label for="fotoPerfil" class="label-foto">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1jqWdBnxoscJngi2hNk70iQHEAvwmgV4oji8UbOhG0K5mEwfs" id="previewFoto">
+                        <span>Escolher uma foto de perfil</span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="grupo">
+                <div class="capchaCadastro">
+                    <input type="checkbox" id="confirma" required> 
+                    <label for="confirma">Não sou um robô</label>
+                </div>
+            </div>
+        </div>
+        
+        <button type="submit" class="botao">Criar conta</button>
+    </form>
+
+    <script src="../javaScripts/cadastro.js" defer></script>
+</body>
+</html>
