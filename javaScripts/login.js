@@ -5,11 +5,18 @@ const formulario = document.querySelector("#formLogin");
 
 const login = document.querySelector("#login");
 const senha = document.querySelector("#senha");
-const confirma = document.querySelector("#confirma");
 
 formulario.addEventListener("submit", (event) => {
     event.preventDefault();
-    console.log(login.value, senha.value, confirma.checked)
+
+    const respostaCaptcha = grecaptcha.getResponse();
+
+    if (respostaCaptcha === "") {
+        alert("Por favor, marque a caixa 'Não sou um robô'.");
+        return;
+    }
+
+    console.log(login.value, senha.value, respostaCaptcha)
 });
 
 // --------------------------------------------------------
@@ -26,13 +33,3 @@ botaoSenha.addEventListener("click", () => {
         botaoSenha.textContent = "Ver";
     }
 });
-
-// --------------------------------------------------------
-// MARCAR O CAPTCHA
-
-const respostaCaptcha = grecaptcha.getResponse();
-
-if (respostaCaptcha === "") {
-    alert("Por favor, marque a caixa 'Não sou um robô'.");
-    return;
-}

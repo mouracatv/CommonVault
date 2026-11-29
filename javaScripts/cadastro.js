@@ -7,11 +7,18 @@ const nome = document.querySelector("#nome");
 const telefone = document.querySelector("#telefone");
 const login = document.querySelector("#login");
 const senha = document.querySelector("#senha");
-const confirma = document.querySelector("#confirma");
 
 formulario.addEventListener("submit", (event) => {
     event.preventDefault();
-    console.log(nome.value, telefone.value, login.value, senha.value, confirma.checked)
+
+    const respostaCaptcha = grecaptcha.getResponse();
+
+    if (respostaCaptcha === "") {
+        alert("Por favor, marque a caixa 'Não sou um robô'.");
+        return;
+    }
+
+    console.log(nome.value, telefone.value, login.value, senha.value, respostaCaptcha)
 });
 
 // --------------------------------------------------------
@@ -42,13 +49,3 @@ inputFoto.addEventListener("change", () => {
         previewFoto.src = URL.createObjectURL(arquivo);
     }
 });
-
-// --------------------------------------------------------
-// MARCAR O CAPTCHA
-
-const respostaCaptcha = grecaptcha.getResponse();
-
-if (respostaCaptcha === "") {
-    alert("Por favor, marque a caixa 'Não sou um robô'.");
-    return;
-}
