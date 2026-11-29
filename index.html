@@ -9,7 +9,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
-    
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+
     <link rel="stylesheet" href="estilo.css" />
 </head>
 
@@ -32,8 +33,7 @@
         <a href="senhaEsquecida/" class="recuperarSenha">Esqueci a senha</a>
 
         <div class="captcha">
-            <input type="checkbox" id="confirma" required> 
-            <label for="confirma">Não sou um robô</label>
+                <div class="g-recaptcha" data-theme="dark" data-sitekey="6LdaoDcuAAAAAEv3PyZYgJjBbJHHcjVv3vQMs0_r"></div>
         </div>
         
         <button type="submit" class="botao">Entrar</button>

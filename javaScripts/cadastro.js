@@ -42,3 +42,13 @@ inputFoto.addEventListener("change", () => {
         previewFoto.src = URL.createObjectURL(arquivo);
     }
 });
+
+// --------------------------------------------------------
+// MARCAR O CAPTCHA
+
+const respostaCaptcha = grecaptcha.getResponse();
+
+if (respostaCaptcha === "") {
+    alert("Por favor, marque a caixa 'Não sou um robô'.");
+    return;
+}
